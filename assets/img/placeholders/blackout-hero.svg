@@ -10,6 +10,6 @@
 </defs>
 <rect width="1600" height="900" fill="url(#g)"/>
 <rect width="1600" height="900" fill="url(#grid)"/>
-<text x="50%" y="48%" font-family="Arial, sans-serif" font-size="47" font-weight="700" fill="#B8B9B5" text-anchor="middle" opacity="0.85">PLACEHOLDER PHOTO</text>
-<text x="50%" y="55%" font-family="Arial, sans-serif" font-size="26" fill="#B8B9B5" text-anchor="middle" opacity="0.6">Blackout Edition 다크무드 비주얼</text>
+<text x="50%" y="90%" font-family="Arial, sans-serif" font-size="47" font-weight="700" fill="#B8B9B5" text-anchor="middle" opacity="0.85">PLACEHOLDER PHOTO</text>
+<text x="50%" y="95%" font-family="Arial, sans-serif" font-size="26" fill="#B8B9B5" text-anchor="middle" opacity="0.6">Blackout Edition 다크무드 비주얼</text>
 </svg>
