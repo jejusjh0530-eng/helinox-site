@@ -1,0 +1,614 @@
+/* =====================================================================
+   HELINOX — Corporate Website (Renewal)
+   Built from: output/reports/헬리녹스_회사소개페이지_웹디자인_기획안.docx
+   Tone: 미니멀·테크니컬 (SHOP / 브랜드>창업스토리)
+         + 프리미엄·에디토리얼 (STORY / GEAR TO WEAR / 한정판)
+   Grid: 12-column, max-width 1200px
+   Breakpoints: mobile <768px / tablet 768–1199px / desktop >=1200px (mobile-first)
+   ===================================================================== */
+
+/* ---------- Design tokens (기획안 5-2 컬러 팔레트, 5-3 타이포그래피) ---------- */
+:root {
+  /* Colors — 기획안 5-2. 실제 브랜드 가이드라인 확인 전까지의 제안 팔레트 */
+  --color-charcoal: #1E1E1C;   /* 메인: 로고, 헤딩, 프리미엄 톤 강조 */
+  --color-sand: #C9B89C;       /* 서브: 배경, 아웃도어·내추럴 무드 섹션 */
+  --color-offwhite: #F6F4F0;   /* 서브: 기본 배경, 여백 */
+  --color-silver: #B8B9B5;     /* 포인트: DAC 소재기술 강조, 스펙 표 */
+  --color-olive: #5B5F4C;      /* 포인트: SHOP 카테고리 태그, 버튼 */
+  --color-black: #0A0A0A;      /* 포인트(블랙아웃): 한정판, Gear to Wear 프리미엄 강조 */
+  --color-white: #FFFFFF;
+
+  --color-text: var(--color-charcoal);
+  --color-text-muted: #6b6b66;
+  --color-border: #ddd8ce;
+
+  /* Typography — 기획안 5-3 */
+  --font-base: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+
+  --fs-h1: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);   /* 48–56px */
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); /* 32–36px */
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); /* 22–24px */
+  --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); /* 16–18px */
+  --fs-caption: clamp(0.8125rem, 0.78rem + 0.1vw, 0.875rem); /* 13–14px */
+
+  --line-body: 1.7;
+
+  /* Layout */
+  --max-width: 1200px;
+  --gap-editorial: 96px; /* STORY / Gear to Wear 섹션 간 최소 여백 */
+  --gap-technical: 56px; /* SHOP 등 정보 밀도 높은 영역 */
+  --radius: 2px;
+  --header-h: 72px;
+}
+
+/* ---------- Reset ---------- */
+* , *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--fs-body);
+  line-height: var(--line-body);
+  color: var(--color-text);
+  background: var(--color-offwhite);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+button { font-family: inherit; cursor: pointer; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+
+h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+h2 { font-size: var(--fs-h2); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+h3 { font-size: var(--fs-h3); font-weight: 700; line-height: 1.3; }
+.caption, small { font-size: var(--fs-caption); color: var(--color-text-muted); }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .container { padding: 0 32px; }
+}
+
+/* Skip link (접근성) */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-charcoal);
+  color: var(--color-offwhite);
+  padding: 12px 20px;
+  z-index: 1000;
+}
+.skip-link:focus { left: 0; }
+
+/* Focus visibility (접근성) */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 2px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px; /* 터치 친화적 CTA (기획안 7장) */
+  padding: 12px 28px;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.btn-primary {
+  background: var(--color-charcoal);
+  color: var(--color-offwhite);
+}
+.btn-primary:hover { background: #000; }
+.btn-outline {
+  background: transparent;
+  border-color: var(--color-charcoal);
+  color: var(--color-charcoal);
+}
+.btn-outline:hover { background: var(--color-charcoal); color: var(--color-offwhite); }
+.btn-light {
+  background: var(--color-offwhite);
+  color: var(--color-charcoal);
+}
+.btn-black {
+  background: var(--color-black);
+  color: var(--color-sand);
+  border-color: var(--color-black);
+}
+.btn-black:hover { background: #000; }
+.btn-sm { min-height: 36px; padding: 8px 18px; font-size: var(--fs-caption); }
+
+/* ---------- Header / Nav ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: var(--color-offwhite);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--header-h);
+}
+.site-header .container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+.brand-logo img { width: 30px; height: 30px; }
+
+.main-nav {
+  display: none;
+}
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.main-nav a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 8px 2px;
+  border-bottom: 2px solid transparent;
+}
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+  border-bottom-color: var(--color-olive);
+}
+/* SHOP / GEAR TO WEAR 동일 위계 병렬 배치 강조 (기획안 5-5) */
+.main-nav .nav-dual {
+  display: flex;
+  gap: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+.main-nav .nav-dual a { border-bottom: none; padding: 4px 6px; }
+.main-nav .nav-dual span.sep { color: var(--color-border); }
+
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.lang-toggle {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+.nav-toggle {
+  display: inline-flex;
+  border: none;
+  background: transparent;
+  padding: 6px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--color-charcoal);
+  margin: 5px 0;
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.mobile-nav {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  background: var(--color-offwhite);
+  z-index: 400;
+  padding: 24px 20px 40px;
+  overflow-y: auto;
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.mobile-nav.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.mobile-nav ul { display: flex; flex-direction: column; gap: 4px; }
+.mobile-nav a {
+  display: block;
+  padding: 14px 4px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border);
+}
+.mobile-nav .sub-list { padding-left: 14px; }
+.mobile-nav .sub-list a { font-size: 0.95rem; font-weight: 500; color: var(--color-text-muted); }
+
+@media (min-width: 1200px) {
+  .main-nav { display: block; }
+  .nav-toggle { display: none; }
+  .mobile-nav { display: none; }
+}
+
+/* ---------- External link badge (helinoxwear.com 등) ---------- */
+.ext-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--color-olive);
+}
+.ext-badge::after { content: "↗"; }
+
+/* ---------- Hero (공용) ---------- */
+.hero {
+  position: relative;
+  color: var(--color-offwhite);
+  min-height: 62vh;
+  display: flex;
+  align-items: flex-end;
+}
+.hero img.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.65) 100%);
+  z-index: 1;
+}
+.hero .container { position: relative; z-index: 2; padding-bottom: 56px; padding-top: 120px; }
+.hero .eyebrow {
+  display: inline-block;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--color-sand);
+  margin-bottom: 16px;
+}
+.hero h1 { max-width: 18ch; }
+.hero p.lede { max-width: 52ch; margin-top: 18px; font-size: 1.1rem; color: var(--color-offwhite); }
+.hero .hero-cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Sections (공통) ---------- */
+section { padding: var(--gap-technical) 0; }
+.section-head { max-width: 62ch; margin-bottom: 36px; }
+.section-head .eyebrow {
+  display: block;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+  margin-bottom: 10px;
+}
+.section-head p { margin-top: 12px; color: var(--color-text-muted); }
+
+/* Tone: TECHNICAL (SHOP, 창업 스토리 등) — 절제·미니멀·정보 밀도 높은 카드 그리드 */
+.tone-technical { background: var(--color-offwhite); }
+.tone-technical .card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+/* Tone: EDITORIAL (STORY, GEAR TO WEAR, 한정판) — 여백 넉넉, 풀블리드 */
+.tone-editorial {
+  background: var(--color-charcoal);
+  color: var(--color-offwhite);
+  padding: var(--gap-editorial) 0;
+}
+.tone-editorial .section-head p { color: var(--color-sand); }
+.tone-editorial .eyebrow { color: var(--color-silver); }
+
+.tone-editorial-light {
+  background: var(--color-sand);
+  color: var(--color-charcoal);
+  padding: var(--gap-editorial) 0;
+}
+
+/* ---------- Grid utilities (12-column) ---------- */
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(4, 1fr); }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(8, 1fr); gap: 24px; } }
+@media (min-width: 1200px) { .grid { grid-template-columns: repeat(12, 1fr); gap: 28px; } }
+
+.grid.cards-2 > * { grid-column: span 4; }
+.grid.cards-3 > * { grid-column: span 4; }
+.grid.cards-4 > * { grid-column: span 4; }
+.grid.cards-6 > * { grid-column: span 4; }
+@media (min-width: 768px) {
+  .grid.cards-2 > * { grid-column: span 4; }
+  .grid.cards-3 > * { grid-column: span 4; }
+  .grid.cards-4 > * { grid-column: span 4; }
+  .grid.cards-6 > * { grid-column: span 4; }
+}
+@media (min-width: 1200px) {
+  .grid.cards-2 > * { grid-column: span 6; }
+  .grid.cards-3 > * { grid-column: span 4; }
+  .grid.cards-4 > * { grid-column: span 3; }
+  .grid.cards-6 > * { grid-column: span 2; }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.card .card-media { aspect-ratio: 1 / 1; overflow: hidden; background: var(--color-silver); }
+.card .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.card:hover .card-media img { transform: scale(1.04); }
+.card .card-body { padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card .tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--color-white);
+  background: var(--color-olive);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.card h3 { font-size: 1.05rem; }
+.card .card-desc { color: var(--color-text-muted); font-size: var(--fs-caption); }
+.card .price { font-weight: 700; margin-top: 4px; }
+.card .badge-trust {
+  margin-top: 8px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--color-charcoal);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.card .badge-trust::before { content: "●"; color: var(--color-olive); font-size: 8px; }
+
+/* Editorial-tone cards */
+.tone-editorial .card, .tone-editorial-light .card { background: transparent; border: none; }
+.tone-editorial .card .card-body h3 { color: var(--color-offwhite); }
+.tone-editorial .card .card-desc { color: var(--color-silver); }
+
+/* ---------- Dual category entry (홈: SHOP vs GEAR TO WEAR) ---------- */
+.dual-entry {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 768px) { .dual-entry { grid-template-columns: 1fr 1fr; } }
+.dual-entry .entry-card {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: flex-end;
+  color: var(--color-offwhite);
+  overflow: hidden;
+}
+.dual-entry .entry-card img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.dual-entry .entry-card::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0.05), rgba(10,10,10,0.75));
+}
+.dual-entry .entry-card .entry-content { position: relative; z-index: 2; padding: 28px; width: 100%; }
+.dual-entry .entry-content .eyebrow { color: var(--color-sand); font-weight: 700; letter-spacing: 0.1em; font-size: var(--fs-caption); }
+.dual-entry .entry-content h3 { font-size: 1.5rem; margin: 6px 0 8px; }
+.dual-entry .entry-content p { color: var(--color-silver); margin-bottom: 14px; }
+
+/* ---------- Trust snippet strip (홈) ---------- */
+.trust-strip {
+  background: var(--color-charcoal);
+  color: var(--color-offwhite);
+}
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  text-align: center;
+}
+@media (min-width: 768px) { .trust-grid { grid-template-columns: repeat(4, 1fr); } }
+.trust-item .num { font-size: 2rem; font-weight: 800; color: var(--color-sand); }
+.trust-item .label { margin-top: 6px; font-size: var(--fs-caption); color: var(--color-silver); }
+
+/* ---------- Timeline (연혁) ---------- */
+.timeline { border-left: 2px solid var(--color-border); margin-left: 8px; }
+.timeline li { position: relative; padding: 0 0 32px 28px; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 4px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--color-olive); border: 2px solid var(--color-offwhite);
+}
+.timeline .year { font-weight: 800; color: var(--color-olive); display: block; margin-bottom: 4px; }
+
+/* ---------- Leadership ---------- */
+.leader-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+@media (min-width: 768px) { .leader-grid { grid-template-columns: 1fr 1fr; } }
+.leader-card img { aspect-ratio: 4/5; object-fit: cover; width: 100%; }
+.leader-card .role { color: var(--color-olive); font-weight: 700; font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 14px; }
+.leader-card h3 { margin-top: 4px; }
+.leader-card p { margin-top: 8px; color: var(--color-text-muted); }
+
+/* Governance diagram (텍스트 다이어그램) */
+.gov-diagram {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  border: 1px dashed var(--color-border);
+  padding: 24px;
+  margin-top: 24px;
+}
+@media (min-width: 768px) { .gov-diagram { grid-template-columns: 1fr auto 1fr; align-items: center; } }
+.gov-box { border: 1px solid var(--color-charcoal); padding: 16px; text-align: center; }
+.gov-box .h { font-weight: 800; }
+.gov-box .s { font-size: var(--fs-caption); color: var(--color-text-muted); margin-top: 4px; }
+.gov-arrow { text-align: center; font-size: 1.5rem; color: var(--color-olive); }
+
+/* ---------- Spec table (제품 상세) ---------- */
+.product-detail { display: grid; grid-template-columns: 1fr; gap: 32px; }
+@media (min-width: 1200px) { .product-detail { grid-template-columns: 1fr 1fr; } }
+.spec-panel {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+@media (min-width: 1200px) {
+  .spec-panel { position: sticky; top: calc(var(--header-h) + 20px); align-self: start; }
+}
+.spec-panel .spec-summary {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px; border-bottom: 1px solid var(--color-border);
+  font-weight: 700;
+}
+.spec-table { width: 100%; border-collapse: collapse; font-size: var(--fs-caption); }
+.spec-table th, .spec-table td { text-align: left; padding: 12px 20px; border-bottom: 1px solid var(--color-border); }
+.spec-table th { width: 40%; color: var(--color-text-muted); font-weight: 600; }
+
+/* Mobile sticky summary bar (기획안 7장: 모바일 스펙 상단 고정 요약 바) */
+.spec-sticky-bar {
+  position: sticky; top: var(--header-h); z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(246,244,240,0.96);
+  border-bottom: 1px solid var(--color-border);
+  padding: 10px 20px;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+}
+@media (min-width: 1200px) { .spec-sticky-bar { display: none; } }
+
+/* Accordion (태블릿 스펙 표) */
+.accordion-item { border-bottom: 1px solid var(--color-border); }
+.accordion-trigger {
+  width: 100%; background: transparent; border: none; text-align: left;
+  padding: 16px 4px; display: flex; justify-content: space-between; align-items: center;
+  font-weight: 700;
+}
+.accordion-trigger::after { content: "+"; font-size: 1.2rem; }
+.accordion-trigger[aria-expanded="true"]::after { content: "−"; }
+.accordion-panel { display: none; padding: 0 4px 16px; color: var(--color-text-muted); }
+.accordion-panel.is-open { display: block; }
+
+/* ---------- Filter chips ---------- */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.filter-chip {
+  border: 1px solid var(--color-border); background: var(--color-white);
+  padding: 8px 16px; border-radius: 999px; font-size: var(--fs-caption); font-weight: 700;
+}
+.filter-chip.is-active { background: var(--color-olive); color: var(--color-white); border-color: var(--color-olive); }
+
+/* ---------- Award badges ---------- */
+.award-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 640px; }
+.award-card { text-align: center; }
+.award-card img { margin: 0 auto; width: 140px; }
+.award-card h4 { margin-top: 12px; }
+.award-card p { color: var(--color-silver); font-size: var(--fs-caption); }
+
+/* ---------- Collab archive gallery ---------- */
+.collab-filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.collab-filters button {
+  border: 1px solid var(--color-silver); background: transparent; color: var(--color-offwhite);
+  padding: 6px 14px; border-radius: 999px; font-size: var(--fs-caption); font-weight: 700;
+}
+.collab-filters button.is-active { background: var(--color-sand); color: var(--color-charcoal); border-color: var(--color-sand); }
+.collab-item { position: relative; overflow: hidden; }
+.collab-item img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.collab-item .collab-caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 14px; background: linear-gradient(0deg, rgba(0,0,0,0.75), transparent);
+  font-size: var(--fs-caption); font-weight: 700;
+}
+
+/* ---------- Community / HCC ---------- */
+.ugc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 768px) { .ugc-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1200px) { .ugc-grid { grid-template-columns: repeat(6, 1fr); } }
+.ugc-grid img { aspect-ratio: 1/1; object-fit: cover; }
+
+.event-card { border: 1px solid var(--color-border); background: var(--color-white); padding: 20px; }
+.event-card .date { color: var(--color-olive); font-weight: 700; font-size: var(--fs-caption); }
+
+/* ---------- External link callout (helinoxwear.com) ---------- */
+.callout-external {
+  border: 1px dashed var(--color-silver);
+  padding: 24px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+@media (min-width: 768px) { .callout-external { flex-direction: row; align-items: center; justify-content: space-between; } }
+
+/* ---------- Newsroom ---------- */
+.news-list { display: flex; flex-direction: column; }
+.news-item {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 20px 0; border-bottom: 1px solid rgba(184,185,181,0.3);
+}
+@media (min-width: 768px) { .news-item { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 20px; } }
+.news-item .date { color: var(--color-silver); font-size: var(--fs-caption); white-space: nowrap; }
+
+/* ---------- Strategy message block ---------- */
+.strategy-block {
+  border-left: 3px solid var(--color-sand);
+  padding-left: 24px;
+  max-width: 68ch;
+}
+
+/* ---------- Contact / Store locator ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+@media (min-width: 1024px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+.faq-item { border-bottom: 1px solid var(--color-border); }
+.info-block { margin-bottom: 24px; }
+.info-block h3 { margin-bottom: 8px; }
+.info-block p { color: var(--color-text-muted); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--color-charcoal);
+  color: var(--color-silver);
+  padding: 56px 0 28px;
+  margin-top: 64px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1fr; gap: 32px;
+}
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+.footer-grid h4 { color: var(--color-offwhite); font-size: var(--fs-caption); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
+.footer-grid ul li { margin-bottom: 8px; font-size: var(--fs-caption); }
+.footer-grid ul a:hover { color: var(--color-offwhite); }
+.footer-brand p { font-size: var(--fs-caption); max-width: 42ch; color: var(--color-silver); margin-top: 12px; }
+.footer-bottom {
+  margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(184,185,181,0.2);
+  display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: var(--color-silver);
+}
+@media (min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; } }
+
+/* ---------- Misc ---------- */
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.text-center { text-align: center; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+.breadcrumb { font-size: var(--fs-caption); color: var(--color-text-muted); margin-bottom: 16px; }
+.breadcrumb a:hover { color: var(--color-olive); }
+
+/* Placeholder-content note ribbon (used sparingly, visible in dev, subtle in prod) */
+.placeholder-note {
+  font-size: 11px; color: var(--color-text-muted); margin-top: 4px; font-style: italic;
+}
